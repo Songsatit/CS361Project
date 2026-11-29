@@ -2,7 +2,7 @@
 
 import os
 
-from locust import HttpUser, between, task
+from locust import HttpUser, LoadTestShape, between, task
 
 
 def env(name: str, default: str = "") -> str:
@@ -66,4 +66,20 @@ class CurriculumUser(HttpUser):
     def read_graduation(self):
         if self.authenticated and self.student_path:
             self.client.get(self.student_path, name="GET /api/graduation/me")
+
+
+class StepLoad(LoadTestShape):
+    """Class workload: ramp 10 -> 20 -> 40 -> 80 users over 12 minutes."""
+
+    steps = (
+        [(30, 1)] if env("LOADTEST_SMOKE") == "1" else
+        [(120, 10), (240, 20), (360, 40), (720, 80)]
+    )
+
+    def tick(self):
+        run_time = self.get_run_time()
+        for end_time, users in self.steps:
+            if run_time < end_time:
+                return users, 5
+        return None
 

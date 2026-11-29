@@ -4,7 +4,7 @@
 ใช้เก็บหลักฐาน V6 โดยจะเรียกข้อมูลรายวิชา วิชาบังคับก่อน แผนการเรียน และผล
 ตรวจจบของนักศึกษาปัจจุบัน (ถ้าตั้งค่าไว้) จะไม่เรียก endpoint ธุรกิจแบบ POST,
 PUT, PATCH หรือ DELETE ดังนั้นการรันตามปกติจะไม่สร้างเกรด ฉบับร่าง assignment
-หรือการเปลี่ยนแปลงหลักสูตร
+หรือการเปลี่ยนแปลงหลักสูตร โดย POST ที่อาจเกิดขึ้นมีเฉพาะการเข้าสู่ระบบเท่านั้น
 
 ## วิธีติดตั้งและรัน
 
@@ -25,12 +25,21 @@ $env:STUDENT_PATH = '/api/graduation/me'
 py -m locust -f loadtest/locustfile.py --host 'https://<deployed-host>'
 ```
 
-เพื่อให้เปรียบเทียบ Baseline กับ After ได้ ให้ใช้จำนวนผู้ใช้ อัตราเพิ่มผู้ใช้
-ระยะเวลา region และ commit ที่ deploy เหมือนกัน:
+สำหรับ smoke test ใช้ StepLoad แบบสั้น 1 user 30 วินาที:
+
+```powershell
+$env:LOADTEST_SMOKE = '1'
+py -m locust -f loadtest/locustfile.py --host 'https://<deployed-host>' `
+  --headless --csv results/v6-smoke --only-summary
+Remove-Item Env:LOADTEST_SMOKE
+```
+
+เพื่อเปรียบเทียบ Baseline กับ After ให้ใช้ commit, host และช่วงเวลาเดียวกัน
+โดย StepLoad จะเพิ่มผู้ใช้เป็น 10, 20, 40 และ 80 คน:
 
 ```powershell
 py -m locust -f loadtest/locustfile.py --host 'https://<deployed-host>' `
-  --headless -u 20 -r 5 -t 5m --csv results/v6-after
+  --headless --csv results/v6-after --only-summary
 ```
 
 เก็บไฟล์ CSV และคำสั่งที่ใช้เป็นหลักฐาน บันทึกเวลา commit ของ Git, host,
