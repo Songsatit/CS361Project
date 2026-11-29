@@ -3448,6 +3448,8 @@
 .graduation-condition-group-head > span:last-child { margin-left: auto; color: #667166; font-size: 0.86rem; }
 .graduation-condition-group-icon { font-weight: 800; color: #b45309; }
 .graduation-condition-group--passed .graduation-condition-group-icon { color: #17643c; }
+.graduation-condition-group-instruction { margin: 0.2rem 0 0; color: #4b5b50; font-size: 0.84rem; }
+.graduation-condition-group-empty { margin: 0.4rem 0 0; color: #7a847c; font-size: 0.84rem; }
 .graduation-condition-group-warning { margin: 0.35rem 0 0; color: #9a3412; font-size: 0.84rem; }
 .graduation-condition-group-courses { display: grid; gap: 0.25rem; margin: 0.45rem 0 0; padding: 0; list-style: none; }
 .graduation-condition-group-courses li { display: flex; justify-content: space-between; gap: 0.75rem; padding-top: 0.25rem; border-top: 1px solid #edf0ed; font-size: 0.86rem; }
