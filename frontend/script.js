@@ -2219,8 +2219,8 @@ function apiDataPanel(title, value) {
 
 function apiSupplementalPanel() {
   const errors = Object.values(state.apiSupplementalErrors ?? {});
-  if (state.apiStatus === "fallback") {
-    return `<section class="api-supplemental-notice" role="status"><strong>โหมดสาธิต</strong><span>กำลังแสดงข้อมูลหลักสูตรตัวอย่างจากไฟล์ในระบบ เนื่องจาก REST API ยังไม่พร้อมใช้งาน</span></section>`;
+  if (state.apiStatus === "fallback" && !state.apiOfflineNoticeDismissed) {
+    return `<section class="api-supplemental-notice api-offline-toast" role="status"><button type="button" class="api-offline-toast-close" aria-label="ปิดการแจ้งเตือน" data-api-action="dismiss-offline">×</button><strong>โหมดสาธิต</strong><span>ไม่ได้เชื่อมต่อ REST API ข้อมูลที่แสดงเป็นข้อมูลตัวอย่างจากไฟล์ในระบบ</span></section>`;
   }
   if ((!errors.length && !state.apiDataFromCache) || state.apiStatus === "unavailable") return "";
   const updatedAt = state.apiUpdatedAt || state.studyPlanUpdatedAt;
@@ -5744,6 +5744,11 @@ function bind() {
     button.onclick = async () => {
       if (button.dataset.apiAction === "close") {
         state.apiStatus = "fallback";
+        render();
+        return;
+      }
+      if (button.dataset.apiAction === "dismiss-offline") {
+        state.apiOfflineNoticeDismissed = true;
         render();
         return;
       }

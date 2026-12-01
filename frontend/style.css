@@ -485,6 +485,39 @@
   color: #8f263c;
 }
 
+.api-offline-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  display: grid;
+  gap: 6px;
+  width: min(380px, calc(100vw - 40px));
+  margin: 0;
+  padding: 16px 42px 16px 16px;
+  box-shadow: 0 12px 32px rgba(70, 53, 10, 0.18);
+}
+
+.api-offline-toast strong,
+.api-offline-toast span {
+  display: block;
+  flex: none;
+}
+
+.api-offline-toast-close {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: #6e5712 !important;
+  font-size: 22px;
+  line-height: 1;
+}
+
 .login-page {
   display: grid;
   min-height: 62vh;
