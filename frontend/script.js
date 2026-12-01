@@ -2114,7 +2114,10 @@ async function loadApiData() {
 
     await loadStudyPlans();
   } catch (error) {
-    state.apiStatus = "unavailable";
+    // Public curriculum pages remain usable when Learner Lab/API is offline.
+    // Keep authenticated graduation actions API-backed; only the bundled public
+    // catalog is used as a demonstration fallback.
+    state.apiStatus = "fallback";
     state.apiError = error?.name === "AbortError"
       ? "API ใช้เวลาตอบกลับนานเกินไป"
       : (error?.message || "ไม่สามารถเชื่อมต่อ API ได้");
@@ -2216,6 +2219,9 @@ function apiDataPanel(title, value) {
 
 function apiSupplementalPanel() {
   const errors = Object.values(state.apiSupplementalErrors ?? {});
+  if (state.apiStatus === "fallback") {
+    return `<section class="api-supplemental-notice" role="status"><strong>โหมดสาธิต</strong><span>กำลังแสดงข้อมูลหลักสูตรตัวอย่างจากไฟล์ในระบบ เนื่องจาก REST API ยังไม่พร้อมใช้งาน</span></section>`;
+  }
   if ((!errors.length && !state.apiDataFromCache) || state.apiStatus === "unavailable") return "";
   const updatedAt = state.apiUpdatedAt || state.studyPlanUpdatedAt;
   const updatedLabel = updatedAt
