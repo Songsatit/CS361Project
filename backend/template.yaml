@@ -119,12 +119,12 @@ Parameters:
     Description: Lambda timeout in seconds. API Gateway HTTP API cuts requests at 30 seconds anyway
   ReadReservedConcurrency:
     Type: Number
-    Default: 0
-    Description: Reserved concurrency for the API function. 0 means no reservation. Needs a Lambda account limit above 100 plus the reserved amount
+    Default: 20
+    Description: Reserved concurrency cap for the API function. Keeps bursts from overwhelming the database
   AuthReservedConcurrency:
     Type: Number
-    Default: 0
-    Description: Reserved concurrency for the login function. 0 means no reservation
+    Default: 5
+    Description: Reserved concurrency cap for the login function. Keeps authentication bursts bounded
   LogRetentionDays:
     Type: Number
     Default: 7
