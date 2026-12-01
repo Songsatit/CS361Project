@@ -1,0 +1,103 @@
+{
+    "Stacks": [
+        {
+            "StackId": "arn:aws:cloudformation:us-east-1:888929921193:stack/cs361-infra-v5/bf421330-ed93-11f1-9139-12ffe054d489",
+            "StackName": "cs361-infra-v5",
+            "ChangeSetId": "arn:aws:cloudformation:us-east-1:888929921193:changeSet/awscli-cloudformation-package-deploy-1796135424/11ed2463-58f0-4c5f-bcb6-daa7f0ba7bae",
+            "Description": "CS361 network and database. VPC, two private subnets, security groups and a single-AZ RDS MySQL. Outbound internet for Lambda (TU login) has three modes: none (free), instance (NAT instance, about 10 USD per month) or gateway (NAT Gateway, about 37 USD per month). Creates no IAM roles (Learner Lab).",
+            "Parameters": [
+                {
+                    "ParameterKey": "NatInstanceAmiParameter",
+                    "ParameterValue": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64",
+                    "ResolvedValue": "ami-0358f644d7299878d"
+                },
+                {
+                    "ParameterKey": "DbMasterPassword",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "NatInstanceType",
+                    "ParameterValue": "t4g.micro"
+                },
+                {
+                    "ParameterKey": "NatMode",
+                    "ParameterValue": "instance"
+                },
+                {
+                    "ParameterKey": "DbMasterUsername",
+                    "ParameterValue": "admin"
+                },
+                {
+                    "ParameterKey": "DbAllocatedStorageGb",
+                    "ParameterValue": "20"
+                },
+                {
+                    "ParameterKey": "DbInstanceClass",
+                    "ParameterValue": "db.t4g.micro"
+                },
+                {
+                    "ParameterKey": "DbEngineVersion",
+                    "ParameterValue": "8.4"
+                }
+            ],
+            "CreationTime": "2026-12-01T14:30:25.103000+00:00",
+            "LastUpdatedTime": "2026-12-01T14:30:30.488000+00:00",
+            "RollbackConfiguration": {},
+            "StackStatus": "CREATE_COMPLETE",
+            "DisableRollback": false,
+            "DeploymentConfig": {
+                "Mode": "STANDARD",
+                "DisableRollback": false
+            },
+            "NotificationARNs": [],
+            "Outputs": [
+                {
+                    "OutputKey": "PrivateSubnetIds",
+                    "OutputValue": "subnet-0f1863253d0b4151e,subnet-0c9b7372680b1ed79",
+                    "Description": "Pass to template.yaml as VpcSubnetIds"
+                },
+                {
+                    "OutputKey": "DbInstanceIdentifier",
+                    "OutputValue": "cs361-infra-v5-db"
+                },
+                {
+                    "OutputKey": "VpcId",
+                    "OutputValue": "vpc-07e815cacc367b91a"
+                },
+                {
+                    "OutputKey": "RdsProxySecurityGroupId",
+                    "OutputValue": "sg-0c8b3487b877e9200"
+                },
+                {
+                    "OutputKey": "DbHost",
+                    "OutputValue": "cs361-infra-v5-db.cy4rfwuestvy.us-east-1.rds.amazonaws.com",
+                    "Description": "Pass to template.yaml as DbHost"
+                },
+                {
+                    "OutputKey": "NatModeInUse",
+                    "OutputValue": "instance"
+                },
+                {
+                    "OutputKey": "LambdaSecurityGroupId",
+                    "OutputValue": "sg-0a943f3fc2bcacc36"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "cs361"
+                }
+            ],
+            "EnableTerminationProtection": false,
+            "DriftInformation": {
+                "StackDriftStatus": "NOT_CHECKED"
+            },
+            "LastOperations": [
+                {
+                    "OperationType": "CREATE_STACK",
+                    "OperationId": "04f912e7-caf9-4f52-a03a-9b65894d24cc"
+                }
+            ]
+        }
+    ]
+}

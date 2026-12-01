@@ -1,0 +1,187 @@
+{
+    "Stacks": [
+        {
+            "StackId": "arn:aws:cloudformation:us-east-1:888929921193:stack/cs361-app-v5/8aa90a00-ed95-11f1-b194-0ebbd4860f79",
+            "StackName": "cs361-app-v5",
+            "ChangeSetId": "arn:aws:cloudformation:us-east-1:888929921193:changeSet/samcli-deploy1796136195/ab5eef05-35f1-410e-81c8-cf7344df41bf",
+            "Description": "CS361 curriculum API (HTTP API + Lambda) backed by Amazon RDS MySQL, RDS Proxy optional",
+            "Parameters": [
+                {
+                    "ParameterKey": "DbPassword",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "DbInstanceIdentifier",
+                    "ParameterValue": ""
+                },
+                {
+                    "ParameterKey": "TuApplicationKey",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "EnableDemoLogin",
+                    "ParameterValue": "false"
+                },
+                {
+                    "ParameterKey": "GraduationSnapshotMaxAgeDays",
+                    "ParameterValue": "30"
+                },
+                {
+                    "ParameterKey": "ReadReservedConcurrency",
+                    "ParameterValue": "20"
+                },
+                {
+                    "ParameterKey": "VpcSubnetIds",
+                    "ParameterValue": "subnet-0f1863253d0b4151e,subnet-0c9b7372680b1ed79"
+                },
+                {
+                    "ParameterKey": "ApiThrottleBurst",
+                    "ParameterValue": "50"
+                },
+                {
+                    "ParameterKey": "TuAuthUrl",
+                    "ParameterValue": "https://restapi.tu.ac.th/api/v1/auth/Ad/verify2"
+                },
+                {
+                    "ParameterKey": "DemoStudent01PasswordHash",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "AuthReservedConcurrency",
+                    "ParameterValue": "5"
+                },
+                {
+                    "ParameterKey": "DemoTeacherPasswordHash",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "JwtSecret",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "DemoStudent02PasswordHash",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "DemoInstructorPasswordHash",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "DemoAdminPasswordHash",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "FunctionTimeoutSeconds",
+                    "ParameterValue": "10"
+                },
+                {
+                    "ParameterKey": "DbName",
+                    "ParameterValue": "curriculum"
+                },
+                {
+                    "ParameterKey": "LogRetentionDays",
+                    "ParameterValue": "7"
+                },
+                {
+                    "ParameterKey": "FunctionMemoryMb",
+                    "ParameterValue": "256"
+                },
+                {
+                    "ParameterKey": "DbUser",
+                    "ParameterValue": "cs361_app"
+                },
+                {
+                    "ParameterKey": "UseProxy",
+                    "ParameterValue": "false"
+                },
+                {
+                    "ParameterKey": "DbPort",
+                    "ParameterValue": "3306"
+                },
+                {
+                    "ParameterKey": "LambdaSecurityGroupId",
+                    "ParameterValue": "sg-0a943f3fc2bcacc36"
+                },
+                {
+                    "ParameterKey": "ApiThrottleRate",
+                    "ParameterValue": "20"
+                },
+                {
+                    "ParameterKey": "CountSelfReportedGrades",
+                    "ParameterValue": "true"
+                },
+                {
+                    "ParameterKey": "RdsProxySecurityGroupId",
+                    "ParameterValue": ""
+                },
+                {
+                    "ParameterKey": "LambdaExecutionRoleArn",
+                    "ParameterValue": "arn:aws:iam::888929921193:role/LabRole"
+                },
+                {
+                    "ParameterKey": "DbHost",
+                    "ParameterValue": "cs361-infra-v5-db.cy4rfwuestvy.us-east-1.rds.amazonaws.com"
+                },
+                {
+                    "ParameterKey": "RdsProxyRoleArn",
+                    "ParameterValue": ""
+                },
+                {
+                    "ParameterKey": "DemoStaffPasswordHash",
+                    "ParameterValue": "****"
+                },
+                {
+                    "ParameterKey": "FrontendOrigin",
+                    "ParameterValue": "https://main.d1dj5sn1325cn9.amplifyapp.com"
+                }
+            ],
+            "CreationTime": "2026-12-01T14:43:15.949000+00:00",
+            "LastUpdatedTime": "2026-12-01T14:43:26.647000+00:00",
+            "RollbackConfiguration": {},
+            "StackStatus": "CREATE_COMPLETE",
+            "DisableRollback": false,
+            "DeploymentConfig": {
+                "Mode": "STANDARD",
+                "DisableRollback": false
+            },
+            "NotificationARNs": [],
+            "Capabilities": [
+                "CAPABILITY_IAM",
+                "CAPABILITY_NAMED_IAM"
+            ],
+            "Outputs": [
+                {
+                    "OutputKey": "ApiUrl",
+                    "OutputValue": "https://k626bvzicd.execute-api.us-east-1.amazonaws.com",
+                    "Description": "Base URL for the deployed HTTP API"
+                },
+                {
+                    "OutputKey": "ApiId",
+                    "OutputValue": "k626bvzicd",
+                    "Description": "HTTP API id, used in the Amplify /api rewrite target"
+                },
+                {
+                    "OutputKey": "DbInitFunctionName",
+                    "OutputValue": "cs361-app-v5-dbinit",
+                    "Description": "Invoke once to create the database, import the dump and create the app user"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "cs361"
+                }
+            ],
+            "EnableTerminationProtection": false,
+            "DriftInformation": {
+                "StackDriftStatus": "NOT_CHECKED"
+            },
+            "LastOperations": [
+                {
+                    "OperationType": "CREATE_STACK",
+                    "OperationId": "0226c5f7-9c5e-4f4a-99c1-2548d28dfe0e"
+                }
+            ]
+        }
+    ]
+}
