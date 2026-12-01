@@ -1,22 +1,48 @@
 # CS361Project G650-08
 
-Locust V6 workload and cleanup guidance: see [loadtest/README.md](loadtest/README.md).
+# Curriculum Information & Graduation Verification System (V7)
 
-# Curriculum Information & Graduation Verification System (V1)
+ระบบข้อมูลหลักสูตรและตรวจสอบการสำเร็จการศึกษา รองรับการดูหลักสูตร การกรอกผลการเรียน
+การประเมินตามหมวด การส่งตรวจ และการตรวจสอบโดยเจ้าหน้าที่ตามสิทธิ์
 
-> ⚠️ **สำคัญ:** Implementation ของ V1 อยู่ที่ branch `frontend` (ยังไม่ merge เข้า
-> `main` เนื่องจากโค้ดอยู่ระหว่างพัฒนาต่อเนื่อง) กรุณาสลับไปที่ branch นี้ก่อนตรวจสอบงาน
-> ```bash
-> git clone [ใส่ URL ของ repo]
-> cd CS361Project
-> git checkout frontend
-> ```
+โค้ดหลักอยู่ที่ branch `main`
  
 ## 🔗 ลิงก์และการเข้าถึง
  
 - **ระบบที่ Deploy แล้ว:** [https://main.d1dj5sn1325cn9.amplifyapp.com/]
-- **Architecture Diagram:** [![V3 Architecture Diagram](docs/v4-architecture-aws.png)](docs/v4-architecture-aws.png)
+- **Architecture Diagram V7:** [![V7 Architecture Diagram](docs/v7-architecture.png)](docs/v7-architecture.png)
 - **GitHub Repository:** [https://github.com/Songsatit/CS361Project.git]
+
+## V5: Deploy ด้วย IaC
+
+V5 ใช้ AWS SAM/CloudFormation และสคริปต์ `infra/deploy-learnerlab.sh` โดยต้องรันจาก
+AWS CloudShell ใน `us-east-1` ห้ามใส่ password หรือ API key ลง README หรือ commit ลง Git
+
+```bash
+cd ~/CS361Project
+export FRONTEND_ORIGIN='https://main.<amplify-app-id>.amplifyapp.com'
+export DB_APP_PASSWORD='ใส่ผ่าน shell ที่ปลอดภัย'
+export TU_APPLICATION_KEY='ใส่ผ่าน shell ที่ปลอดภัย'
+
+bash infra/deploy-learnerlab.sh infra    # สร้าง/ปรับ network และ RDS เมื่อได้รับอนุมัติ
+bash infra/deploy-learnerlab.sh backend  # deploy API/Lambda
+bash infra/deploy-learnerlab.sh dbinit   # สร้าง DB/import/migration เมื่อได้รับอนุมัติ
+bash infra/deploy-learnerlab.sh outputs  # แสดง stack outputs
+```
+
+## V6: Load test ด้วย Locust
+
+Workload อยู่ที่ [loadtest/locustfile.py](loadtest/locustfile.py) และคู่มือเต็มอยู่ที่
+[loadtest/README.md](loadtest/README.md) การทดสอบเป็น read-only และ Step Load จะเพิ่มผู้ใช้
+เป็น 10, 20, 40 และ 80 คน
+
+```powershell
+py -m pip install locust
+$env:API_URL = 'https://main.<amplify-app-id>.amplifyapp.com'
+New-Item -ItemType Directory -Force results | Out-Null
+py -m locust -f .\loadtest\locustfile.py --host $env:API_URL `
+  --headless --html results\v6-after.html --csv results\v6-after --only-summary
+```
  
 ---
  
@@ -24,11 +50,11 @@ Locust V6 workload and cleanup guidance: see [loadtest/README.md](loadtest/READM
  
 ระบบเป็น Static Website ล้วน ๆ (HTML/CSS/JS) ไม่มี backend หรือ dependency ที่ต้องติดตั้ง
  
-1. Clone repository นี้ลงเครื่อง แล้วสลับไปที่ branch `frontend`
+1. Clone repository นี้ลงเครื่อง แล้วสลับไปที่ branch `main`
 ```bash
    git clone https://github.com/Songsatit/CS361Project.git
    cd CS361Project
-   git checkout frontend
+   git checkout main
 ```
 2. เปิดระบบได้หลายวิธี เลือกวิธีใดวิธีหนึ่ง:
    - เปิดไฟล์ index.html ด้วยเบราว์เซอร์โดยตรง
