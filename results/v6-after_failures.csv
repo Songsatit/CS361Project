@@ -1,0 +1,7 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /api/courses,HTTPError('503 Server Error: Service Unavailable for url: GET /api/courses'),5,2026-12-01T13:44:40Z,2026-12-01T13:44:40Z
+GET,GET /api/courses,HTTPError('429 Client Error: Too Many Requests for url: GET /api/courses'),1966,2026-12-01T13:46:35Z,2026-12-01T13:52:25Z
+GET,GET /api/courses/{courseCode}/prerequisites,HTTPError('429 Client Error: Too Many Requests for url: GET /api/courses/{courseCode}/prerequisites'),768,2026-12-01T13:46:35Z,2026-12-01T13:52:25Z
+GET,GET /api/study-plans,HTTPError('429 Client Error: Too Many Requests for url: GET /api/study-plans'),769,2026-12-01T13:46:35Z,2026-12-01T13:52:25Z
+GET,GET /api/study-plans,HTTPError('503 Server Error: Service Unavailable for url: GET /api/study-plans'),2,2026-12-01T13:44:40Z,2026-12-01T13:44:40Z
+GET,GET /api/courses/{courseCode},HTTPError('429 Client Error: Too Many Requests for url: GET /api/courses/{courseCode}'),762,2026-12-01T13:46:35Z,2026-12-01T13:52:25Z
