@@ -1,0 +1,1150 @@
+
+added 32 packages, and audited 33 packages in 2s
+
+5 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> cs361-data-importer@1.0.0 test
+> node --test test/graduation.test.mjs test/auth.cookie.test.mjs test/template.routes.test.mjs test/tu-login-role.test.mjs test/courses.route.test.mjs
+
+TAP version 13
+# auth token verify failed JsonWebTokenError jwt malformed
+# auth token verify failed JsonWebTokenError invalid signature
+# Subtest: login cookie has HttpOnly, Secure, SameSite=Lax, Path and the 15m Max-Age
+ok 1 - login cookie has HttpOnly, Secure, SameSite=Lax, Path and the 15m Max-Age
+  ---
+  duration_ms: 4.621016
+  ...
+# Subtest: GET /api/auth/me with a valid cookie returns 200 and the user
+ok 2 - GET /api/auth/me with a valid cookie returns 200 and the user
+  ---
+  duration_ms: 2.439981
+  ...
+# Subtest: GET /api/auth/me without any token returns 401
+ok 3 - GET /api/auth/me without any token returns 401
+  ---
+  duration_ms: 0.312839
+  ...
+# Subtest: GET /api/auth/me with an invalid cookie token returns 401
+ok 4 - GET /api/auth/me with an invalid cookie token returns 401
+  ---
+  duration_ms: 1.130051
+  ...
+# Subtest: logout clears the cookie with Max-Age=0 and an empty value
+ok 5 - logout clears the cookie with Max-Age=0 and an empty value
+  ---
+  duration_ms: 0.576673
+  ...
+# Subtest: a state-changing request without the CSRF header gets 403
+ok 6 - a state-changing request without the CSRF header gets 403
+  ---
+  duration_ms: 0.677089
+  ...
+# Subtest: logout without the CSRF header gets 403
+ok 7 - logout without the CSRF header gets 403
+  ---
+  duration_ms: 0.777195
+  ...
+# Subtest: the CSRF check runs before auth, so a bad cookie still gets 403 without the header
+ok 8 - the CSRF check runs before auth, so a bad cookie still gets 403 without the header
+  ---
+  duration_ms: 0.457962
+  ...
+# Subtest: a GET request never needs the CSRF header
+ok 9 - a GET request never needs the CSRF header
+  ---
+  duration_ms: 0.404316
+  ...
+# Subtest: Bearer token is still accepted as a fallback for reads
+ok 10 - Bearer token is still accepted as a fallback for reads
+  ---
+  duration_ms: 1.348668
+  ...
+# Subtest: a valid cookie plus the CSRF header passes both gates (reaches input validation)
+ok 11 - a valid cookie plus the CSRF header passes both gates (reaches input validation)
+  ---
+  duration_ms: 1.461367
+  ...
+# Subtest: authHandler rejects an anonymous GET (profile): only students may read it
+ok 12 - authHandler rejects an anonymous GET (profile): only students may read it
+  ---
+  duration_ms: 0.395999
+  ...
+# Subtest: an expired token returns 401 and logs TokenExpiredError (no token/secret leaked)
+ok 13 - an expired token returns 401 and logs TokenExpiredError (no token/secret leaked)
+  ---
+  duration_ms: 1.181544
+  ...
+# Subtest: a token signed with the wrong secret returns 401 and logs a JsonWebTokenError
+ok 14 - a token signed with the wrong secret returns 401 and logs a JsonWebTokenError
+  ---
+  duration_ms: 0.768548
+  ...
+# Subtest: a token with the wrong issuer returns 401 and logs the mismatch
+ok 15 - a token with the wrong issuer returns 401 and logs the mismatch
+  ---
+  duration_ms: 0.809085
+  ...
+# Subtest: a token with the wrong audience returns 401
+ok 16 - a token with the wrong audience returns 401
+  ---
+  duration_ms: 0.811314
+  ...
+# Subtest: a valid staff cookie does NOT trigger the verify-failure warning
+ok 17 - a valid staff cookie does NOT trigger the verify-failure warning
+  ---
+  duration_ms: 0.617643
+  ...
+# Subtest: payload 2.0: a staff token in event.cookies authenticates GET /api/auth/me
+ok 18 - payload 2.0: a staff token in event.cookies authenticates GET /api/auth/me
+  ---
+  duration_ms: 0.786508
+  ...
+# Subtest: payload 2.0: the token is found among several cookies
+ok 19 - payload 2.0: the token is found among several cookies
+  ---
+  duration_ms: 11.390529
+  ...
+# Subtest: payload 2.0: a protected route passes the auth gate with the cookie in event.cookies
+ok 20 - payload 2.0: a protected route passes the auth gate with the cookie in event.cookies
+  ---
+  duration_ms: 1.02121
+  ...
+# Subtest: payload 2.0: no cookies field still returns 401
+ok 21 - payload 2.0: no cookies field still returns 401
+  ---
+  duration_ms: 0.204917
+  ...
+# Subtest: payload 2.0: an unrelated cookie without a token returns 401
+ok 22 - payload 2.0: an unrelated cookie without a token returns 401
+  ---
+  duration_ms: 0.161377
+  ...
+# Subtest: payload 2.0: a forged token in event.cookies is still rejected with 401
+ok 23 - payload 2.0: a forged token in event.cookies is still rejected with 401
+  ---
+  duration_ms: 0.643404
+  ...
+# Subtest: /api/courses/ (empty {courseId}) is treated as the list route
+ok 24 - /api/courses/ (empty {courseId}) is treated as the list route
+  ---
+  duration_ms: 1.365626
+  ...
+# Subtest: /api/courses/ with no pathParameters at all is treated as the list route
+ok 25 - /api/courses/ with no pathParameters at all is treated as the list route
+  ---
+  duration_ms: 0.151107
+  ...
+# Subtest: the {courseCode} template with an empty value is also the list route
+ok 26 - the {courseCode} template with an empty value is also the list route
+  ---
+  duration_ms: 0.126592
+  ...
+# Subtest: /api/courses (no trailing slash) stays the list route
+ok 27 - /api/courses (no trailing slash) stays the list route
+  ---
+  duration_ms: 0.118027
+  ...
+# Subtest: /api/courses/BSC-CNC-2568 keeps its detail route
+ok 28 - /api/courses/BSC-CNC-2568 keeps its detail route
+  ---
+  duration_ms: 0.183582
+  ...
+# Subtest: the prerequisites route is unchanged
+ok 29 - the prerequisites route is unchanged
+  ---
+  duration_ms: 0.111617
+  ...
+# Subtest: DELETE /api/courses/{courseCode} is never rewritten to the list route
+ok 30 - DELETE /api/courses/{courseCode} is never rewritten to the list route
+  ---
+  duration_ms: 0.174255
+  ...
+# Subtest: without a routeKey the trailing slash is dropped from the path
+ok 31 - without a routeKey the trailing slash is dropped from the path
+  ---
+  duration_ms: 0.175556
+  ...
+# Subtest: without a routeKey the root path "/" is not emptied
+ok 32 - without a routeKey the root path "/" is not emptied
+  ---
+  duration_ms: 0.259379
+  ...
+# Subtest: parseCsv handles BOM, CRLF, quoted fields, and doubled quotes
+ok 33 - parseCsv handles BOM, CRLF, quoted fields, and doubled quotes
+  ---
+  duration_ms: 2.483388
+  ...
+# Subtest: readCsvTable rejects a file whose header lacks exportedAt
+ok 34 - readCsvTable rejects a file whose header lacks exportedAt
+  ---
+  duration_ms: 0.824908
+  ...
+# Subtest: batch-001 is fully valid and imports as success
+ok 35 - batch-001 is fully valid and imports as success
+  ---
+  duration_ms: 2.686795
+  ...
+# Subtest: batch-002 rejects one identified row for DEMO0003 and imports as partial
+ok 36 - batch-002 rejects one identified row for DEMO0003 and imports as partial
+  ---
+  duration_ms: 0.384438
+  ...
+# Subtest: re-importing the same rows is idempotent: nothing is inserted or duplicated
+ok 37 - re-importing the same rows is idempotent: nothing is inserted or duplicated
+  ---
+  duration_ms: 0.827934
+  ...
+# Subtest: recovery batch-004 adds the missing DEMO0003 course and leaves other rows unchanged
+ok 38 - recovery batch-004 adds the missing DEMO0003 course and leaves other rows unchanged
+  ---
+  duration_ms: 1.021848
+  ...
+# Subtest: a changed grade for the same key is an update, not a duplicate row
+ok 39 - a changed grade for the same key is an update, not a duplicate row
+  ---
+  duration_ms: 0.588294
+  ...
+# Subtest: same key twice in one file: identical rows collapse, conflicting rows are rejected
+ok 40 - same key twice in one file: identical rows collapse, conflicting rows are rejected
+  ---
+  duration_ms: 0.471216
+  ...
+# Subtest: rows with different sourceBatchId in one file reject the whole file
+ok 41 - rows with different sourceBatchId in one file reject the whole file
+  ---
+  duration_ms: 0.532613
+  ...
+# Subtest: each cell is checked against the contract
+ok 42 - each cell is checked against the contract
+  ---
+  duration_ms: 0.996357
+  ...
+# Subtest: a curriculum missing from the database rejects the row
+ok 43 - a curriculum missing from the database rejects the row
+  ---
+  duration_ms: 1.06342
+  ...
+# Subtest: DEMO0001 passes every computable condition but stays inconclusive (no rule for conditions 1 and 4)
+ok 44 - DEMO0001 passes every computable condition but stays inconclusive (no rule for conditions 1 and 4)
+  ---
+  duration_ms: 5.127089
+  ...
+# Subtest: TC1: DEMO0002 is shown the conditions it has not passed (GPA, C in DEMO101, average)
+ok 45 - TC1: DEMO0002 is shown the conditions it has not passed (GPA, C in DEMO101, average)
+  ---
+  duration_ms: 31.451554
+  ...
+# Subtest: TC2: DEMO0003 with batch-001 only is missing DEMO102, so conditions 5 and 6 are incomplete
+ok 46 - TC2: DEMO0003 with batch-001 only is missing DEMO102, so conditions 5 and 6 are incomplete
+  ---
+  duration_ms: 2.7589
+  ...
+# Subtest: a pass-only grade cannot be treated as meeting a minimum letter-grade requirement
+ok 47 - a pass-only grade cannot be treated as meeting a minimum letter-grade requirement
+  ---
+  duration_ms: 0.332664
+  ...
+# Subtest: stale snapshot: no pass or fail is reported and computed values are hidden
+ok 48 - stale snapshot: no pass or fail is reported and computed values are hidden
+  ---
+  duration_ms: 0.91673
+  ...
+# Subtest: failed latest import: even fully passing data is inconclusive
+ok 49 - failed latest import: even fully passing data is inconclusive
+  ---
+  duration_ms: 0.545159
+  ...
+# Subtest: partial import with a rejected row for this student blocks that student only
+ok 50 - partial import with a rejected row for this student blocks that student only
+  ---
+  duration_ms: 0.368091
+  ...
+# Subtest: partial import with an unidentifiable rejected row blocks every student
+ok 51 - partial import with an unidentifiable rejected row blocks every student
+  ---
+  duration_ms: 0.169836
+  ...
+# Subtest: no rule for any condition never produces a met verdict
+ok 52 - no rule for any condition never produces a met verdict
+  ---
+  duration_ms: 0.58532
+  ...
+# Subtest: no grade records: verdict is no_data, not pass or fail
+ok 53 - no grade records: verdict is no_data, not pass or fail
+  ---
+  duration_ms: 0.167354
+  ...
+# Subtest: GPA comparison uses the unrounded value, so 1.996 does not pass a 2.00 minimum
+ok 54 - GPA comparison uses the unrounded value, so 1.996 does not pass a 2.00 minimum
+  ---
+  duration_ms: 0.169539
+  ...
+# Subtest: partition: rows from a database without migration 015 count as verified imports
+ok 55 - partition: rows from a database without migration 015 count as verified imports
+  ---
+  duration_ms: 0.261556
+  ...
+# Subtest: partition: a self-reported unverified row is pending, never counted
+ok 56 - partition: a self-reported unverified row is pending, never counted
+  ---
+  duration_ms: 0.120847
+  ...
+# Subtest: partition: a self-reported row counts only after staff verify it
+ok 57 - partition: a self-reported row counts only after staff verify it
+  ---
+  duration_ms: 0.10341
+  ...
+# Subtest: partition: a rejected row is never counted
+ok 58 - partition: a rejected row is never counted
+  ---
+  duration_ms: 0.107849
+  ...
+# Subtest: partition: an in-progress course is separate even when it is imported and verified
+ok 59 - partition: an in-progress course is separate even when it is imported and verified
+  ---
+  duration_ms: 0.092151
+  ...
+# Subtest: partition: is_in_progress wins over a rejected status, so the row lands in one group only
+ok 60 - partition: is_in_progress wins over a rejected status, so the row lands in one group only
+  ---
+  duration_ms: 0.092428
+  ...
+# Subtest: student-entered passing grades alone cannot reach a met or passed result
+ok 61 - student-entered passing grades alone cannot reach a met or passed result
+  ---
+  duration_ms: 0.169917
+  ...
+# Subtest: an unverified row does not change the totals of a student who has verified rows
+ok 62 - an unverified row does not change the totals of a student who has verified rows
+  ---
+  duration_ms: 1.405213
+  ...
+# Subtest: an in-progress F does not drag down a student GPA
+ok 63 - an in-progress F does not drag down a student GPA
+  ---
+  duration_ms: 1.304085
+  ...
+# Subtest: access: students see only their own record
+ok 64 - access: students see only their own record
+  ---
+  duration_ms: 0.389137
+  ...
+# Subtest: access: instructor and staff see only assigned students
+ok 65 - access: instructor and staff see only assigned students
+  ---
+  duration_ms: 0.304203
+  ...
+# Subtest: access: curriculum_admin, anonymous users, and unknown roles see nothing
+ok 66 - access: curriculum_admin, anonymous users, and unknown roles see nothing
+  ---
+  duration_ms: 0.137958
+  ...
+# Subtest: HTTP: anonymous request to a graduation route gets 401
+ok 67 - HTTP: anonymous request to a graduation route gets 401
+  ---
+  duration_ms: 1.451187
+  ...
+# Subtest: HTTP: a student cannot open another student record (403, no database access)
+ok 68 - HTTP: a student cannot open another student record (403, no database access)
+  ---
+  duration_ms: 4.230716
+  ...
+# Subtest: HTTP: curriculum_admin cannot read any graduation record (403)
+ok 69 - HTTP: curriculum_admin cannot read any graduation record (403)
+  ---
+  duration_ms: 1.034098
+  ...
+# Subtest: HTTP: instructor cannot use the student-only /me route (403)
+ok 70 - HTTP: instructor cannot use the student-only /me route (403)
+  ---
+  duration_ms: 0.818181
+  ...
+# Subtest: HTTP: only staff can read import history (instructor gets 403)
+ok 71 - HTTP: only staff can read import history (instructor gets 403)
+  ---
+  duration_ms: 0.844525
+  ...
+# Subtest: HTTP: an invalid studentId is rejected before any lookup
+ok 72 - HTTP: an invalid studentId is rejected before any lookup
+  ---
+  duration_ms: 0.78033
+  ...
+# Subtest: template parse found the known login route (sanity check of the parser)
+ok 73 - template parse found the known login route (sanity check of the parser)
+  ---
+  duration_ms: 1.48071
+  ...
+# Subtest: POST /api/auth/logout is wired to the main router handler (src/api.handler)
+ok 74 - POST /api/auth/logout is wired to the main router handler (src/api.handler)
+  ---
+  duration_ms: 0.169505
+  ...
+# Subtest: GET /api/auth/me is wired to the main router handler (src/api.handler)
+ok 75 - GET /api/auth/me is wired to the main router handler (src/api.handler)
+  ---
+  duration_ms: 0.118409
+  ...
+# role_allowlist lookup failed; defaulting to public role Error: simulated DB failure
+#     at throwingQuery (file:///home/cloudshell-user/CS361Project/backend/test/tu-login-role.test.mjs:42:9)
+#     at roleFromTuType (file:///home/cloudshell-user/CS361Project/backend/src/api.mjs:49:24)
+#     at TestContext.<anonymous> (file:///home/cloudshell-user/CS361Project/backend/test/tu-login-role.test.mjs:81:22)
+#     at Test.runInAsyncScope (node:async_hooks:206:9)
+#     at Test.run (node:internal/test_runner/test:796:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+#     at Test.postRun (node:internal/test_runner/test:889:19)
+#     at Test.run (node:internal/test_runner/test:835:12)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+# Subtest: student type maps to student (allowlist is never consulted)
+ok 76 - student type maps to student (allowlist is never consulted)
+  ---
+  duration_ms: 1.239842
+  ...
+# Subtest: non-student not in the allowlist falls back to public
+ok 77 - non-student not in the allowlist falls back to public
+  ---
+  duration_ms: 0.193964
+  ...
+# Subtest: non-student listed with role=staff is granted staff
+ok 78 - non-student listed with role=staff is granted staff
+  ---
+  duration_ms: 0.137081
+  ...
+# Subtest: non-student listed with role=instructor is granted instructor
+ok 79 - non-student listed with role=instructor is granted instructor
+  ---
+  duration_ms: 0.121315
+  ...
+# Subtest: non-student listed with role=curriculum_admin is granted curriculum_admin
+ok 80 - non-student listed with role=curriculum_admin is granted curriculum_admin
+  ---
+  duration_ms: 0.151075
+  ...
+# Subtest: an unexpected role value in the allowlist is ignored and falls back to public
+ok 81 - an unexpected role value in the allowlist is ignored and falls back to public
+  ---
+  duration_ms: 0.321015
+  ...
+# Subtest: a failing allowlist query falls back to public, never escalating
+ok 82 - a failing allowlist query falls back to public, never escalating
+  ---
+  duration_ms: 2.709766
+  ...
+# Subtest: the username is lower-cased before the allowlist lookup
+ok 83 - the username is lower-cased before the allowlist lookup
+  ---
+  duration_ms: 3.781339
+  ...
+# Subtest: a demo staff account logs in with its code-defined staff role
+ok 84 - a demo staff account logs in with its code-defined staff role
+  ---
+  duration_ms: 72.820116
+  ...
+# Subtest: a demo login with the wrong password is rejected
+ok 85 - a demo login with the wrong password is rejected
+  ---
+  duration_ms: 34.162777
+  ...
+# Subtest: TU 200 with status=false is treated as a password failure
+ok 86 - TU 200 with status=false is treated as a password failure
+  ---
+  duration_ms: 42.578443
+  ...
+# Subtest: TU 403 is returned as 502 without recording a login failure
+ok 87 - TU 403 is returned as 502 without recording a login failure
+  ---
+  duration_ms: 0.761486
+  ...
+# Subtest: TU fetch failure is returned as 502 without recording a login failure
+ok 88 - TU fetch failure is returned as 502 without recording a login failure
+  ---
+  duration_ms: 4.027705
+  ...
+# Subtest: TU 200 with status=true keeps the successful login flow
+ok 89 - TU 200 with status=true keeps the successful login flow
+  ---
+  duration_ms: 1.525083
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 89
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1968.864585
+
+> cs361-data-importer@1.0.0 typecheck
+> tsc --noEmit
+
+/home/cloudshell-user/CS361Project/backend/template.yaml is a valid SAM Template
+Building codeuri: /home/cloudshell-user/CS361Project/backend runtime: nodejs22.x architecture: arm64 functions: CurriculumReadFunction, AuthFunction, DbInitFunction
+ Running NodejsNpmBuilder:NpmPack
+ Running NodejsNpmBuilder:CopyNpmrcAndLockfile
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:NpmInstall
+ Running NodejsNpmBuilder:NpmTest
+ Running NodejsNpmBuilder:CleanUpNpmrc
+ Running NodejsNpmBuilder:LockfileCleanUp
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam/build
+Built Template   : .aws-sam/build/template.yaml
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Invoke Function: sam local invoke
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided
+
+	Managed S3 bucket: aws-sam-cli-managed-default-samclisourcebucket-nmdnwf0gzf7p
+	Auto resolution of buckets can be turned off by setting resolve_s3=False
+	To use a specific S3 bucket, set --s3-bucket=<bucket_name>
+	Above settings can be stored in samconfig.toml
+	Uploading to 599c2a19cc6d52e75e4b59b8e59173cd  1048576 / 1459116  (71.86%)	Uploading to 599c2a19cc6d52e75e4b59b8e59173cd  1459116 / 1459116  (100.00%)
+
+	File with same data already exists at 599c2a19cc6d52e75e4b59b8e59173cd, skipping upload
+
+	File with same data already exists at 599c2a19cc6d52e75e4b59b8e59173cd, skipping upload
+
+	Deploying with following values
+	===============================
+	Stack name                   : cs361-app-v5
+	Region                       : us-east-1
+	Confirm changeset            : False
+	Disable rollback             : False
+	Deployment s3 bucket         : aws-sam-cli-managed-default-samclisourcebucket-nmdnwf0gzf7p
+	Capabilities                 : ["CAPABILITY_IAM", "CAPABILITY_NAMED_IAM"]
+	Parameter overrides          : {"DbHost": "cs361-infra-v5-db.cy4rfwuestvy.us-east-1.rds.amazonaws.com", "DbName": "curriculum", "DbUser": "cs361_app", "DbPassword": "*****", "VpcSubnetIds": "subnet-0f1863253d0b4151e,subnet-0c9b7372680b1ed79", "LambdaSecurityGroupId": "sg-0a943f3fc2bcacc36", "LambdaExecutionRoleArn": "arn:aws:iam::888929921193:role/LabRole", "TuApplicationKey": "*****", "JwtSecret": "*****", "FrontendOrigin": "https://main.d1dj5sn1325cn9.amplifyapp.com", "UseProxy": "false", "ReadReservedConcurrency": "20", "AuthReservedConcurrency": "5", "ApiThrottleRate": "20", "ApiThrottleBurst": "50"}
+	Signing Profiles             : {}
+
+Initiating deployment
+=====================
+
+	Uploading to 9ff61ef3e38ce1e6b383f160800210aa.template  20532 / 20532  (100.00%)
+
+
+Waiting for changeset to be created..
+
+CloudFormation stack changeset
+-------------------------------------------------------------------------------------------------
+Operation                LogicalResourceId        ResourceType             Replacement            
+-------------------------------------------------------------------------------------------------
++ Add                    AuthFunctionLogGroup     AWS::Logs::LogGroup      N/A                    
++ Add                    AuthFunctionStudentPro   AWS::Lambda::Permissio   N/A                    
+                         filePermission           n                                               
++ Add                    AuthFunctionTuLoginPer   AWS::Lambda::Permissio   N/A                    
+                         mission                  n                                               
++ Add                    AuthFunction             AWS::Lambda::Function    N/A                    
++ Add                    CurriculumApiApiGatewa   AWS::ApiGatewayV2::Sta   N/A                    
+                         yDefaultStage            ge                                              
++ Add                    CurriculumApi            AWS::ApiGatewayV2::Api   N/A                    
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         AddSelfReportedGradePe   n                                               
+                         rmission                                                                 
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         AssignGraduationStuden   n                                               
+                         tPermission                                                              
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         AuthMePermission         n                                               
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         CancelDraftChangeReque   n                                               
+                         stPermission                                                             
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         CreateCurriculumChange   n                                               
+                         Permission                                                               
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         CreateDraftChangeReque   n                                               
+                         stPermission                                                             
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         DecideCurriculumChange   n                                               
+                         Permission                                                               
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         DecideDraftChangeReque   n                                               
+                         stPermission                                                             
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         DecideSelfReportedGrad   n                                               
+                         ePermission                                                              
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         DeleteCoursePermission   n                                               
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         DeleteCurriculumPermis   n                                               
+                         sion                                                                     
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         DeleteDraftChangeReque   n                                               
+                         stPermission                                                             
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         DeleteSelfReportedGrad   n                                               
+                         ePermission                                                              
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetActivePlanForDraftP   n                                               
+                         ermission                                                                
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetCoursePermission      n                                               
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetCurriculumWorkflowP   n                                               
+                         ermission                                                                
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetDraftChangeRequestP   n                                               
+                         ermission                                                                
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetGraduationCondition   n                                               
+                         sPermission                                                              
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetMyGraduationCheckPe   n                                               
+                         rmission                                                                 
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetPrerequisitesPermis   n                                               
+                         sion                                                                     
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetStudentContactPermi   n                                               
+                         ssion                                                                    
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetStudentGraduationCh   n                                               
+                         eckPermission                                                            
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         GetStudyPlanPermission   n                                               
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListAssignedGraduation   n                                               
+                         StudentsPermission                                                       
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListAuditLogsPermissio   n                                               
+                         n                                                                        
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListCoursesPermission    n                                               
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListCurriculaPermissio   n                                               
+                         n                                                                        
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListCurriculumChangesP   n                                               
+                         ermission                                                                
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListDepartmentsPermiss   n                                               
+                         ion                                                                      
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListDraftChangeRequest   n                                               
+                         sPermission                                                              
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListFacultiesPermissio   n                                               
+                         n                                                                        
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListGraduationAssignme   n                                               
+                         ntsPermission                                                            
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListGraduationDirector   n                                               
+                         yPermission                                                              
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListGraduationImportBa   n                                               
+                         tchesPermission                                                          
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         ListStudyPlansPermissi   n                                               
+                         on                                                                       
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         RemoveGraduationStuden   n                                               
+                         tPermission                                                              
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         SaveDraftChangeItemsPe   n                                               
+                         rmission                                                                 
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         SetCurriculumVisibilit   n                                               
+                         yPermission                                                              
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         SubmitDraftChangeReque   n                                               
+                         stPermission                                                             
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         TuLogoutPermission       n                                               
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         UpdateCurriculumWorkfl   n                                               
+                         owPermission                                                             
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         UpdateSelfReportedGrad   n                                               
+                         ePermission                                                              
++ Add                    CurriculumReadFunction   AWS::Lambda::Permissio   N/A                    
+                         UpdateStudentContactPe   n                                               
+                         rmission                                                                 
++ Add                    CurriculumReadFunction   AWS::Lambda::Function    N/A                    
++ Add                    DbInitFunction           AWS::Lambda::Function    N/A                    
++ Add                    DbInitLogGroup           AWS::Logs::LogGroup      N/A                    
++ Add                    ReadFunctionLogGroup     AWS::Logs::LogGroup      N/A                    
+-------------------------------------------------------------------------------------------------
+
+
+Changeset created successfully. arn:aws:cloudformation:us-east-1:888929921193:changeSet/samcli-deploy1796136195/ab5eef05-35f1-410e-81c8-cf7344df41bf
+
+
+2026-12-01 14:43:26 - Waiting for stack create/update to complete
+
+CloudFormation events from stack operations (refresh every 5.0 seconds)
+-------------------------------------------------------------------------------------------------
+ResourceStatus           ResourceType             LogicalResourceId        ResourceStatusReason   
+-------------------------------------------------------------------------------------------------
+CREATE_IN_PROGRESS       AWS::CloudFormation::S   cs361-app-v5             User Initiated         
+                         tack                                                                     
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      AuthFunctionLogGroup     -                      
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      ReadFunctionLogGroup     -                      
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      DbInitLogGroup           -                      
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      AuthFunctionLogGroup     Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      DbInitLogGroup           Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      ReadFunctionLogGroup     Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS -     AWS::Logs::LogGroup      AuthFunctionLogGroup     Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS -     AWS::Logs::LogGroup      DbInitLogGroup           Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS -     AWS::Logs::LogGroup      ReadFunctionLogGroup     Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_COMPLETE          AWS::Logs::LogGroup      AuthFunctionLogGroup     -                      
+CREATE_COMPLETE          AWS::Logs::LogGroup      DbInitLogGroup           -                      
+CREATE_COMPLETE          AWS::Logs::LogGroup      ReadFunctionLogGroup     -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    AuthFunction             -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    DbInitFunction           -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    CurriculumReadFunction   -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    AuthFunction             Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    CurriculumReadFunction   Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    DbInitFunction           Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS -     AWS::Lambda::Function    AuthFunction             Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS -     AWS::Lambda::Function    CurriculumReadFunction   Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS -     AWS::Lambda::Function    DbInitFunction           Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Api   CurriculumApi            -                      
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Api   CurriculumApi            Resource creation      
+                                                                           Initiated              
+CREATE_COMPLETE          AWS::ApiGatewayV2::Api   CurriculumApi            -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        SubmitDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DecideDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListCurriculumChangesP                          
+                                                  ermission                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        RemoveGraduationStuden                          
+                                                  tPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        AssignGraduationStuden                          
+                                                  tPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListCoursesPermission                           
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListDepartmentsPermiss                          
+                                                  ion                                             
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetGraduationCondition                          
+                                                  sPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        UpdateStudentContactPe                          
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        UpdateCurriculumWorkfl                          
+                                                  owPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListGraduationAssignme                          
+                                                  ntsPermission                                   
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        SetCurriculumVisibilit                          
+                                                  yPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   AuthFunctionTuLoginPer   -                      
+                         n                        mission                                         
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListCurriculaPermissio                          
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListGraduationDirector                          
+                                                  yPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListAuditLogsPermissio                          
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        SaveDraftChangeItemsPe                          
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetStudentGraduationCh                          
+                                                  eckPermission                                   
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListAssignedGraduation                          
+                                                  StudentsPermission                              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DecideSelfReportedGrad                          
+                                                  ePermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DecideCurriculumChange                          
+                                                  Permission                                      
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListStudyPlansPermissi                          
+                                                  on                                              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        CancelDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        CreateCurriculumChange                          
+                                                  Permission                                      
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetCoursePermission                             
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        AuthMePermission                                
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetMyGraduationCheckPe                          
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetDraftChangeRequestP                          
+                                                  ermission                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DeleteCoursePermission                          
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetCurriculumWorkflowP                          
+                                                  ermission                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetStudentContactPermi                          
+                                                  ssion                                           
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DeleteCurriculumPermis                          
+                                                  sion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   AuthFunctionStudentPro   -                      
+                         n                        filePermission                                  
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Sta   CurriculumApiApiGatewa   -                      
+                         ge                       yDefaultStage                                   
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListDraftChangeRequest                          
+                                                  sPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DeleteDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListFacultiesPermissio                          
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        TuLogoutPermission                              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListGraduationImportBa                          
+                                                  tchesPermission                                 
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetStudyPlanPermission                          
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetActivePlanForDraftP                          
+                                                  ermission                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        UpdateSelfReportedGrad                          
+                                                  ePermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        CreateDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        AddSelfReportedGradePe                          
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetPrerequisitesPermis                          
+                                                  sion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DeleteSelfReportedGrad                          
+                                                  ePermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        DecideDraftChangeReque   Initiated              
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListAuditLogsPermissio   Initiated              
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetStudentContactPermi   Initiated              
+                                                  ssion                                           
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   AuthFunctionTuLoginPer   Resource creation      
+                         n                        mission                  Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        TuLogoutPermission       Initiated              
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Sta   CurriculumApiApiGatewa   Resource creation      
+                         ge                       yDefaultStage            Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        SaveDraftChangeItemsPe   Initiated              
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetCoursePermission      Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   AuthFunctionStudentPro   Resource creation      
+                         n                        filePermission           Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetGraduationCondition   Initiated              
+                                                  sPermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DecideDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListCurriculaPermissio   Initiated              
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        DeleteSelfReportedGrad   Initiated              
+                                                  ePermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListAuditLogsPermissio                          
+                                                  n                                               
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetStudentContactPermi                          
+                                                  ssion                                           
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        TuLogoutPermission                              
+CREATE_COMPLETE          AWS::Lambda::Permissio   AuthFunctionTuLoginPer   -                      
+                         n                        mission                                         
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        SaveDraftChangeItemsPe                          
+                                                  rmission                                        
+CREATE_COMPLETE          AWS::ApiGatewayV2::Sta   CurriculumApiApiGatewa   -                      
+                         ge                       yDefaultStage                                   
+CREATE_COMPLETE          AWS::Lambda::Permissio   AuthFunctionStudentPro   -                      
+                         n                        filePermission                                  
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetCoursePermission                             
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetGraduationCondition                          
+                                                  sPermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListCurriculaPermissio                          
+                                                  n                                               
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DeleteSelfReportedGrad                          
+                                                  ePermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListCurriculumChangesP   Initiated              
+                                                  ermission                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        DecideSelfReportedGrad   Initiated              
+                                                  ePermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        CreateDraftChangeReque   Initiated              
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        RemoveGraduationStuden   Initiated              
+                                                  tPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetPrerequisitesPermis   Initiated              
+                                                  sion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        DeleteCurriculumPermis   Initiated              
+                                                  sion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        SubmitDraftChangeReque   Initiated              
+                                                  stPermission                                    
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListCurriculumChangesP                          
+                                                  ermission                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        AddSelfReportedGradePe   Initiated              
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetStudentGraduationCh   Initiated              
+                                                  eckPermission                                   
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        CreateDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        RemoveGraduationStuden                          
+                                                  tPermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DecideSelfReportedGrad                          
+                                                  ePermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetPrerequisitesPermis                          
+                                                  sion                                            
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DeleteCurriculumPermis                          
+                                                  sion                                            
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        SubmitDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        AddSelfReportedGradePe                          
+                                                  rmission                                        
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetStudentGraduationCh                          
+                                                  eckPermission                                   
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        UpdateStudentContactPe   Initiated              
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListStudyPlansPermissi   Initiated              
+                                                  on                                              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetDraftChangeRequestP   Initiated              
+                                                  ermission                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        CancelDraftChangeReque   Initiated              
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        SetCurriculumVisibilit   Initiated              
+                                                  yPermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        UpdateStudentContactPe                          
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListGraduationAssignme   Initiated              
+                                                  ntsPermission                                   
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListFacultiesPermissio   Initiated              
+                                                  n                                               
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListStudyPlansPermissi                          
+                                                  on                                              
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetDraftChangeRequestP                          
+                                                  ermission                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        DecideCurriculumChange   Initiated              
+                                                  Permission                                      
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        CancelDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        SetCurriculumVisibilit                          
+                                                  yPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetStudyPlanPermission   Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListFacultiesPermissio                          
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        AuthMePermission         Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListGraduationAssignme                          
+                                                  ntsPermission                                   
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListCoursesPermission    Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DecideCurriculumChange                          
+                                                  Permission                                      
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetActivePlanForDraftP   Initiated              
+                                                  ermission                                       
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetStudyPlanPermission                          
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListGraduationImportBa   Initiated              
+                                                  tchesPermission                                 
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListGraduationDirector   Initiated              
+                                                  yPermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        AuthMePermission                                
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListCoursesPermission                           
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetActivePlanForDraftP                          
+                                                  ermission                                       
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListGraduationDirector                          
+                                                  yPermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListGraduationImportBa                          
+                                                  tchesPermission                                 
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        UpdateCurriculumWorkfl   Initiated              
+                                                  owPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        AssignGraduationStuden   Initiated              
+                                                  tPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListDraftChangeRequest   Initiated              
+                                                  sPermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        UpdateCurriculumWorkfl                          
+                                                  owPermission                                    
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        AssignGraduationStuden                          
+                                                  tPermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListDraftChangeRequest                          
+                                                  sPermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetMyGraduationCheckPe   Initiated              
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        GetCurriculumWorkflowP   Initiated              
+                                                  ermission                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        CreateCurriculumChange   Initiated              
+                                                  Permission                                      
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        DeleteCoursePermission   Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetMyGraduationCheckPe                          
+                                                  rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        DeleteDraftChangeReque   Initiated              
+                                                  stPermission                                    
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        GetCurriculumWorkflowP                          
+                                                  ermission                                       
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        CreateCurriculumChange                          
+                                                  Permission                                      
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DeleteCoursePermission                          
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        DeleteDraftChangeReque                          
+                                                  stPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListAssignedGraduation   Initiated              
+                                                  StudentsPermission                              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        ListDepartmentsPermiss   Initiated              
+                                                  ion                                             
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListAssignedGraduation                          
+                                                  StudentsPermission                              
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        ListDepartmentsPermiss                          
+                                                  ion                                             
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumReadFunction   Resource creation      
+                         n                        UpdateSelfReportedGrad   Initiated              
+                                                  ePermission                                     
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumReadFunction   -                      
+                         n                        UpdateSelfReportedGrad                          
+                                                  ePermission                                     
+CREATE_COMPLETE          AWS::Lambda::Function    AuthFunction             -                      
+CREATE_COMPLETE          AWS::Lambda::Function    DbInitFunction           -                      
+CREATE_COMPLETE          AWS::Lambda::Function    CurriculumReadFunction   -                      
+CREATE_COMPLETE          AWS::CloudFormation::S   cs361-app-v5             -                      
+                         tack                                                                     
+-------------------------------------------------------------------------------------------------
+
+CloudFormation outputs from deployed stack
+-------------------------------------------------------------------------------------------------
+Outputs                                                                                         
+-------------------------------------------------------------------------------------------------
+Key                 ApiUrl                                                                      
+Description         Base URL for the deployed HTTP API                                          
+Value               https://k626bvzicd.execute-api.us-east-1.amazonaws.com                      
+
+Key                 ApiId                                                                       
+Description         HTTP API id, used in the Amplify /api rewrite target                        
+Value               k626bvzicd                                                                  
+
+Key                 DbInitFunctionName                                                          
+Description         Invoke once to create the database, import the dump and create the app user 
+Value               cs361-app-v5-dbinit                                                         
+-------------------------------------------------------------------------------------------------
+
+
+Successfully created/updated stack - cs361-app-v5 in us-east-1
+
+--- infra
+PrivateSubnetIds	subnet-0f1863253d0b4151e,subnet-0c9b7372680b1ed79
+DbInstanceIdentifier	cs361-infra-v5-db
+VpcId	vpc-07e815cacc367b91a
+RdsProxySecurityGroupId	sg-0c8b3487b877e9200
+DbHost	cs361-infra-v5-db.cy4rfwuestvy.us-east-1.rds.amazonaws.com
+NatModeInUse	instance
+LambdaSecurityGroupId	sg-0a943f3fc2bcacc36
+--- app
+ApiUrl	https://k626bvzicd.execute-api.us-east-1.amazonaws.com
+ApiId	k626bvzicd
+DbInitFunctionName	cs361-app-v5-dbinit
