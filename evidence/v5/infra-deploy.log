@@ -1,0 +1,14 @@
+RDS master password (12+ chars, letters and digits only): 
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - cs361-infra-v5
+--- infra
+PrivateSubnetIds	subnet-0f1863253d0b4151e,subnet-0c9b7372680b1ed79
+DbInstanceIdentifier	cs361-infra-v5-db
+VpcId	vpc-07e815cacc367b91a
+RdsProxySecurityGroupId	sg-0c8b3487b877e9200
+DbHost	cs361-infra-v5-db.cy4rfwuestvy.us-east-1.rds.amazonaws.com
+NatModeInUse	instance
+LambdaSecurityGroupId	sg-0a943f3fc2bcacc36
+--- app

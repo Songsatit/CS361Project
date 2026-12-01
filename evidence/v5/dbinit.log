@@ -1,0 +1,2 @@
+RDS master password: 
+{"ok":true,"log":["imported dump (1165812 bytes) in 2105 ms","applied migrations: 015_graduation_grade_source.sql, 016_student_contact.sql, 017_graduation_user_directory.sql, 018_graduation_rules_cs_cnc.sql","app user cs361_app has SELECT, INSERT, UPDATE, DELETE on curriculum.*"],"counts":{"faculty":0,"department":0,"curriculum":3,"course":165,"prerequisite":112,"graduation_rule":12,"role_allowlist":0}}
