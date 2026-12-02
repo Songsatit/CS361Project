@@ -13,7 +13,7 @@
 7. ตั้ง Amplify rewrite `/api/<*>` -> `<ApiUrl>/api/<*>` (Rewrite 200) ตาม docs/amplify-api-rewrite.md ใน Console (ขั้นนี้ทำมือ)
 8. (ถ้าต้องการ) เปิด `EnableDemoLogin` สำหรับสาธิต และปิดหลังเสร็จ
 
-ปรับ throttle ตอน deploy (ค่าที่ใช้ใน V6 After-2):
+ค่า default ของ API throttle ใน `backend/template.yaml` ตรงกับ V6 After-2 คือ 60/100:
 
 ```bash
 EXTRA_PARAMS="ApiThrottleRate=60 ApiThrottleBurst=100" bash infra/deploy-learnerlab.sh backend
