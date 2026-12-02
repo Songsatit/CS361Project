@@ -13,6 +13,38 @@
 - Architecture Diagram V7: [docs/v7-architecture.png](docs/v7-architecture.png)
 - GitHub Repository: https://github.com/Songsatit/CS361Project.git
 
+![Architecture Diagram V7](docs/v7-architecture.png)
+
+## ภาพรวมความสามารถตามเวอร์ชัน
+
+| เวอร์ชัน | ขอบเขตหลัก |
+|---|---|
+| V1 | ค้นหาและเรียกดูข้อมูลคณะ หลักสูตร รายวิชา แผนการเรียน และ prerequisite |
+| V2 | เชื่อมต่อข้อมูลแบบ dynamic ผ่าน API Gateway, Lambda และ RDS MySQL |
+| V3 | เพิ่ม authentication, ข้อมูลผู้ใช้ และการควบคุมสิทธิ์ตามบทบาท |
+| V4 | เพิ่มการกรอกเกรด การประเมินการจบ การส่งตรวจ และ workflow เจ้าหน้าที่ |
+| V5 | เพิ่ม Infrastructure as Code, SAM/CloudFormation, CI และ runbook สำหรับ deploy |
+| V6 | เพิ่ม Locust read-only load test และวิเคราะห์ API throttle, latency และ cost |
+| V7 | เพิ่มการจัดหมวดหลักสูตรจริง เงื่อนไขกลุ่มวิชา prerequisite warnings และ evidence |
+
+## สถาปัตยกรรมโดยย่อ
+
+ผู้ใช้เปิด Static SPA จาก AWS Amplify แล้วเรียก `/api/*` ผ่าน API Gateway ไปยัง Lambda
+ใน VPC โดย Lambda อ่านและเขียนข้อมูลหลักสูตร ผลการเรียน และ workflow ใน Amazon RDS
+MySQL ส่วนการยืนยันตัวตนใช้ TU REST API ผ่าน NAT Instance ระบบบันทึก log ของ Lambda
+ไว้ใน CloudWatch และมี importer สำหรับนำเข้าข้อมูลหลักสูตรจาก Course Catalog API
+
+การประเมินการจบแบ่งเป็นหมวดและกลุ่มเงื่อนไข เช่น `all`, `one_of`, `one_group_of`
+และ `pick_credits` โดยแสดงหน่วยกิตที่ได้ หน่วยกิตที่ขาด วิชาบังคับที่ยังไม่ผ่าน
+และคำเตือนให้ผู้ใช้กับเจ้าหน้าที่ตรวจสอบได้
+
+## หลักฐานการทดสอบ
+
+- V5 deployment evidence: [evidence/v5](evidence/v5)
+- V6 load-test evidence: [evidence/v6](evidence/v6)
+- V7 runtime screenshots: [evidence/v7](evidence/v7)
+- V6 cost evidence: อยู่ใน `evidence/v6/cost-explorer-2026-12-01-02-*.json`
+
 ## V5: Deploy ด้วย IaC
 
 V5 ใช้ AWS SAM/CloudFormation และสคริปต์ `infra/deploy-learnerlab.sh` โดยต้องรันจาก
