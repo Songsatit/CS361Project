@@ -132,12 +132,12 @@ Parameters:
     Description: CloudWatch Logs retention for the Lambda functions
   ApiThrottleRate:
     Type: Number
-    Default: 20
-    Description: Default HTTP API steady-state requests per second
+    Default: 60
+    Description: Default HTTP API steady-state requests per second (V6 After-2)
   ApiThrottleBurst:
     Type: Number
-    Default: 50
-    Description: Default HTTP API burst limit
+    Default: 100
+    Description: Default HTTP API burst limit (V6 After-2)
 
 Conditions:
   UseProxy: !Equals [!Ref UseProxy, 'true']
