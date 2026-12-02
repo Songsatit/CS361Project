@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /api/courses,HTTPError('429 Client Error: Too Many Requests for url: GET /api/courses'),1912,2026-12-01T12:40:34Z,2026-12-01T12:46:25Z
+GET,GET /api/courses/{courseCode}/prerequisites,HTTPError('429 Client Error: Too Many Requests for url: GET /api/courses/{courseCode}/prerequisites'),757,2026-12-01T12:40:34Z,2026-12-01T12:46:24Z
+GET,GET /api/study-plans,HTTPError('429 Client Error: Too Many Requests for url: GET /api/study-plans'),864,2026-12-01T12:40:34Z,2026-12-01T12:46:24Z
+GET,GET /api/courses/{courseCode},HTTPError('429 Client Error: Too Many Requests for url: GET /api/courses/{courseCode}'),765,2026-12-01T12:40:36Z,2026-12-01T12:46:24Z
